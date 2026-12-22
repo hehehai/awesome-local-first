@@ -1,354 +1,251 @@
-# Awesome Local-First [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome) [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+# Awesome Local-First [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated collection of local-first projects, tools, and resources for building offline-capable, privacy-focused, and collaborative applications on the web.
+A curated list of **local-first software**, resources, and development tools.
+Local-first software prioritizes **data ownership**, **offline functionality**, and **synchronization** — keeping user data primarily on their devices.
 
-## Contents
-
-- [What is Local-First?](#what-is-local-first)
-- [Applications](#applications)
-- [Frameworks & Platforms](#frameworks--platforms)
-- [CRDT Libraries](#crdt-libraries)
-- [Database Solutions](#database-solutions)
-- [Sync & Networking](#sync--networking)
-- [Authentication & Authorization](#authentication--authorization)
-- [File Systems & Storage](#file-systems--storage)
-- [Developer Tools](#developer-tools)
-- [Educational Resources](#educational-resources)
-- [Related Projects](#related-projects)
-
-## What is Local-First?
-
-Local-first software prioritizes local data storage and processing while enabling seamless sync and collaboration when online.
-
-### Core Reading
-
-- 📄 [Local-first software - You own your data, in spite of the cloud](https://www.inkandswitch.com/local-first/) - The seminal Ink & Switch essay | [PDF](https://martin.kleppmann.com/papers/local-first.pdf)
-- 📄 [Local-First Web Development](https://localfirstweb.dev/) - Comprehensive guide to local-first principles on the web
-- 📄 [Building Local-First Software](https://joelhooks.com/local-first-software) - Practical perspectives on implementation
-
-### Videos
-
-- 🎥 [Automerge: Making servers optional for real-time collaboration](https://www.youtube.com/watch?v=PHz17gwiOc8) - Martin Kleppmann
-- 🎥 [CRDTs for Mortals](https://www.youtube.com/watch?v=DEcwa68f-jY) - James Long
-- 🎥 [Local-First Software: The Future of App Development](https://www.youtube.com/watch?v=KrPsyr8Ig6M) - Johannes Schickling
-
-### Research Papers
-
-- [Verifying strong eventual consistency in distributed systems](https://dl.acm.org/doi/10.1145/3133933) - Victor B. F. Gomes, et al.
-- [Automerge: Real-time data sync between edge devices](https://arxiv.org/abs/1608.03960) - Martin Kleppmann, et al.
-
-## Applications
-
-### Productivity & Knowledge Management
-
-- [**Can**](https://can.zeeland.studio/) - Local-first infinite canvas for notes, documents, images, flowcharts, and mind maps on Web (IndexedDB) and macOS (SQLite), with a built-in MCP server and embeddable React SDK; no account required. (proprietary, free)
-- [**ImgFlow**](https://imgflow.taoliapp.com/en/) - Free browser-local image compressor and converter (PNG/JPG/HEIC/WebP/AVIF, target-size compress). Files never leave the device; no account required. (proprietary)
-- [Persona](https://github.com/jayamitkatariya/personacli) - Local-first personal workspace: notes, tasks and AI chat. Plain markdown files, no accounts, no cloud. MIT.
-- [**Renewal Brake**](https://latchanddial.gumroad.com/l/renewal-brake) - Single-file offline browser workspace for tracking SaaS renewal dates, notice-period cutoffs, and seat utilization with local CSV/JSON export and zero cloud accounts or telemetry. (proprietary, commercial)
-- [**Skykeep**](https://github.com/YashwanthKamireddi/Skykeep) - Desktop apps for iCloud Notes, Reminders, Calendar, Contacts, Drive and Photos on Linux and Windows. The whole library lives on the device and edits made offline sync later. GPL-3.0.
-- [Tiny Day](https://github.com/royalpinto007/Tiny-Day) - Offline-first daily planner for Android (React Native/Expo): no accounts, no cloud, no analytics. Plain-language planning, gentle timeline, focus timer, one-tap replanning. MIT.
-- [Helicon](https://apps.apple.com/app/id6811677202?pt=125973633&ct=gh-localfirst) - PDF and EPUB reader for iPad and iPhone with notes pinned beside the line. Books and notes stay on the device and in your own iCloud: no account, no server. Proprietary, free.
-
-- [**Abacvia**](https://abacvia.com/) - Local-first personal finance toolkit: 29 calculators (budgeting, debt payoff, FIRE, LP optimizers, tax-aware portfolio rebalancing), editable XLSX templates, and an IndexedDB expense tracker with CSV/JSON backup. Calculator inputs never leave the browser and everything works offline as a PWA; optional account sync is available for the expense tracker only. (proprietary, free)
-- [**Actual**](https://github.com/actualbudget/actual) - Privacy-focused personal finance management
-- [**AFFiNE**](https://github.com/toeverything/AFFiNE) - Next-gen knowledge base combining planning, sorting, and creating. Open-source Notion alternative
-- [**Anytype**](https://github.com/anyproto/anytype-ts) - Local-first, P2P knowledge management and collaboration tool
-- [**Appbooks**](https://oktaspot.com/appbooks/) - Turns App Store Connect financial reports and Google Play earnings reports into a balanced double-entry book with CSV, Xero and QuickBooks exports. Parsing and the ledger run in the browser (Rust compiled to WebAssembly) and files are never uploaded; there is no sync or account. (proprietary, freemium)
-- [**Bangle.io**](https://github.com/bangle-io/bangle-io) - Web-native markdown note-taking app with local storage
-- [**Bank–invoice CSV Workpaper**](https://github.com/gard-ops/bank-invoice-csv-reconciler) - Matches bank and invoice CSVs in a standalone offline HTML file, preserves ambiguous cases for review, and exports a workpaper without uploads or an account. Free, MIT; a paid saved-profiles/history edition is planned but unavailable.
-- [**BaseHalf**](https://github.com/Pointa-Labs/basehalf) - Opens a folder as a canvas where every file is a card, with AI agents working beside it on the same files. The folder is the only storage: connections are lines of text in Markdown notes, with no account and no server. macOS. Open source (Apache-2.0).
-- [**Bookmark Health Master**](https://bhm.geoscore.help/) - Local-first Chrome extension (MV3) for cleaning dead bookmarks (HEAD, Range-GET, and Cloudflare DoH verification), auto-clustering developer links across 16 tech ecosystems, and restoring changes with one-click atomic rollback. All bookmark data stays on-device with no account or telemetry ([GitHub](https://github.com/qq136692547-cmyk/bookmark-health-master), MIT, freemium).
-- [**BelegTresor**](https://belegtresor.com/) - Browser-local viewer and validator for German ZUGFeRD, Factur-X, and XRechnung (EN 16931) e-invoices with PDF-vs.-XML discrepancy detection and DATEV EXTF-700 export. Invoices stay in browser memory under Content-Security-Policy connect-src 'none' with no account or upload; client-side source is on GitHub (MIT). (commercial, freemium)
-- [**Bracemark**](https://bracemark.com) - Bookmark manager for the web, iOS, Android and browsers. The library is stored on each device and opens, searches and saves edits offline; an account syncs it between devices with end-to-end encryption. Source on GitHub (AGPL-3.0). (commercial, freemium; free up to 200 links)
-- [**CAMTrueUp**](https://effe88.github.io/camtrueup/) - Offline commercial real estate NNN and CAM reconciliation engine that converts QuickBooks, Xero, AppFolio, and Buildium ledger CSVs into formula-linked Excel true-up workbooks and flags CapEx exclusions, vacancy gross-up errors, and cap breaches. Runs entirely in the browser with zero server uploads or accounts. (commercial, freemium; free sample and single-suite reconciliation)
-- [**Clippy Vision**](https://github.com/protocorn/clippy-vision) - Local screen-memory assistant that watches your windows, clipboard, and screenshots to answer questions about your own activity history. 100% local, no cloud.
-- [**Cozy**](https://cozyjournal.app/) - Journal for Mac, Windows and iPhone that keeps every entry as a Markdown file with YAML frontmatter on your own disk. No account and no AI; it works offline, and syncing is any folder you already use, such as iCloud Drive or Dropbox (commercial, pay once).
-- [**cv.cm Speech to Text**](https://cv.cm/en/speech-to-text/) - Browser transcription of audio and video with Whisper (99 languages, TXT, SRT and VTT export, microphone recording). The model downloads once and runs on the device through WebGPU or WebAssembly, so files are never uploaded and no account is needed. (proprietary, free)
-- [**DeepOwn**](https://deepown.app) - Local-first encrypted data vault for personal and work data, with direct device-to-device sync over a local network across iOS, iPadOS, macOS, Android, Windows, and Linux. No central cloud server or account required. (proprietary, freemium).
-- [**dohc**](https://github.com/dohchq/dohc) - Desktop app for managing and sharing personal apps. Your apps, data and documents are stored on your computer, and you can share them through a server. Free and no account needed. Early alpha (AGPL-3.0).
-- [**echo99**](https://www.echo99.app/) - Records calls on macOS and generates speaker-labelled transcripts and summaries on-device. Recordings and notes stay on the Mac. (proprietary, free)
-- [**EchoTalk**](https://alisolphp.github.io/EchoTalk/) - Privacy-first offline shadowing practice PWA. All recordings stored locally, AI pronunciation feedback.
-- [**EvenThen**](https://eventhen.app) - Web app for starting a task you're avoiding, with one small first step and a two-minute timer. Your history lives in the browser's IndexedDB and can be exported to a file, with no account. (proprietary)
-- [**Exhibit**](https://chatexhibit.me/) - Mac app that turns iMessage, SMS, WhatsApp, Signal and Telegram conversations into one dated, page-numbered PDF for court. It reads the messages on the Mac with no account and no upload, and works offline after license activation (commercial, pay once).
-- [**FileOnTap**](https://fileontap.com/) - Browser-local image and PDF conversion; supported files stay on-device and no account is required.
-- [**Flow Notes**](https://inchigor.com/flow-notes/) - Notes in a chat with yourself, stored locally on macOS and Android with optional end-to-end encrypted sync. Free and open source (MIT).
-- [**Focus Flow**](https://github.com/w3ziqv/focus-flow) - Local-first Pomodoro timer with procedural ambient soundscapes, session goals, and offline data export. All data stays in localStorage/IndexedDB with zero network requests. PWA with WCAG AAA themes.
-- [**GoalTracker Online**](https://goaltracker.online/?ref=awesome-local-first) - Free goal tracker that keeps goals in your browser's local storage, with JSON backup and no account. (proprietary)
-- [**KeepFirst: Photo Cleaner**](https://keepfirst.app) - Photo and video cleanup app for iOS: you choose what to keep, and the rest moves to an in-app Review Bin until you confirm the deletion. Processing and app state stay on the device, with no account or cloud upload. (proprietary, freemium)
-- [**KeepThread**](https://keepthread.jianlanzhiwei.com) - Browser-local Chrome and Edge extension that syncs ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Kimi, and GLM chats directly into a local Obsidian Vault or Markdown folder via the File System Access API. Merges continued threads in-place without overwriting handwritten notes, custom YAML, or backlinks, with local IndexedDB search and no cloud backend or account. (proprietary, freemium)
-- [**Knovum**](https://github.com/madebyzan/knovum) - A local-first AI knowledge workspace that turns scattered notes, PDFs and recordings into connected knowledge, cited answers and finished work. Answers cite the exact page, paragraph or timestamp, and a citation is marked stale when its source is edited. Transcription, OCR and vector search run on the machine after their models are downloaded. macOS and Windows. Open source (MIT).
-- [**Koru**](https://github.com/koruworks/mono) - Native desktop workspace for notes, docs and files that keeps data on your device and needs no account. Windows and macOS, built in Rust. Open source (MPL-2.0).
-- [**Kuku**](https://kuku.mom) - Open-source local-first Markdown workspace with AI-assisted edits, backlinks, graph navigation, and optional encrypted sync
-- [**Lector**](https://lector.page) - Android ebook and audiobook reader for EPUB, PDF, FB2, TXT, and OPDS libraries that runs 29 text-to-speech voices on the device across 11 languages, with word-level highlighting and `.m4a`/`.wav` audio export. All text processing and library storage stay on the device, with no account or cloud upload. (proprietary, freemium)
-- [**Lixity**](https://lixity.de/) - Local manuscript workspace for writers and editors; compare chapter rhythm and keep research dossiers beside the draft. Offline, open source (AGPL-3.0).
-- [**Logseq**](https://github.com/logseq/logseq) - Privacy-first, open-source knowledge base with bidirectional linking
-- [**Lydie**](https://github.com/lydiehq/lydie) - Writing app for web and Mac that works on a folder of plain Markdown files, with Notion-style blocks, wiki links and databases. Local mode needs no account and sends nothing anywhere; an optional cloud (closed source, not end-to-end encrypted) adds sync and real-time collaboration. Open source (AGPL-3.0).
-- [**minulo**](https://minulo.app/en/) - iPhone and Android app that hides Instagram Reels and YouTube Shorts while keeping DMs and regular videos. Settings and hiding stay on the device, you sign in on each network's own page, and only anonymous usage stats are sent. Proprietary, freemium (you can hide Reels and Shorts for free).
-- [**Nostos**](https://github.com/Christian-Gennari/Nostos) - Local-first reading environment and digital study bridging EPUB/PDF reading, marginalia, audiobooks, and connected notes. SQLite storage, no accounts, no telemetry (GPL-3.0)
-- [**Nuttle**](https://github.com/shiyue1250/nuttle) - Desktop app for macOS and Windows that keeps what you read and discuss (posts with full reply trees, group chats, video transcripts, email and local files) in one searchable library on your computer, and serves it to Claude Code, Codex and other AI agents through a local MCP server. No login needed for the core app; sync between your computers is optional and encrypted. Open source (AGPL-3.0).
-- [**Nyxiontech PDF Tools**](https://tools.nyxiontech.com) - Browser PDF and image tools (merge, split, compress, sign, fill forms, redact, convert, OCR in English and Polish) with no backend, so files are never uploaded and no account is needed. A Windows build runs the same tools with no network at all. Open source (AGPL-3.0).
-- [**Obsidian**](https://obsidian.md/) - Powerful knowledge base on top of local markdown files
-- [**Obsidian Business OS**](https://github.com/incredible-one/obsidian-business-os) - Plain-Markdown Obsidian starter vault for small-company operations (rules, clients, projects, finance, routines, and templates) stored locally with zero cloud dependency or required plugins, with optional human-in-the-loop AI agent workflows. Open source (MIT).
-- [**Off Grid AI Desktop**](https://github.com/off-grid-ai/OGAD) - Private AI assistant for macOS, Windows and Linux that runs models on your own computer: chat, image and video generation, file search, voice dictation and meeting notes. No account and no cloud; works offline once models are downloaded. Open source (AGPL-3.0), with an optional Pro upgrade (commercial, pay once).
-- [**PageToMD**](https://microsoftedge.microsoft.com/addons/detail/oeffejidgackdoldkcnkekgbmcpmbmdd) - Microsoft Edge extension that clips web pages, including WeChat articles, to clean Markdown entirely in the browser: no account, no uploads, works on the page you already have open. Free tier covers 3 conversions a day. (proprietary, freemium)
-- [**PDF Guard**](https://getpdfguard.com) - Browser-based PDF editor: edit text, sign, merge and redact PDFs with all processing and storage on the device. Works offline, no account. Proprietary, freemium.
-- [**Offline Micro-Tools**](https://github.com/qiuaoyang2655-png/offline-micro-tools) - Three zero-dependency, single-file offline HTML utilities (SheetForge RFC-4180 CSV cleaner/deduper, Resume2Site, InvoiceForge) with EN/中文 UI toggle and zero uploads (MIT Lite; optional one-time Pro editions).
-- [**Offline.Ltd**](https://offline.ltd/) - Personalized single-file HTML tools forged to your life. One purchase, one HTML file you own and run fully offline forever; no account, no cloud, no phone-home. (commercial, pay once)
-- [**Open POS**](https://github.com/onepiece92/openPOS) - Point-of-sale app and cash register for small shops, cafes and food trucks on Android and iOS. Sales, products and customers are stored on the device, it runs without internet, and it has no account, subscription or ads. Open source (MIT).
-- [**Paulatim**](https://apps.microsoft.com/detail/9PLRSZZMFPJH) - Windows desktop day and energy-budget ("spoon") planner that stores schedules, tasks, and notes locally on disk (SQLite with JSON export/import) with no separate Paulatim account and no cloud sync (commercial, pay once).
-- [**PayoutZero**](https://effe88.github.io/payoutzero/) - Browser-local e-commerce bookkeeping converter that reconciles Etsy, Shopify, Amazon, and Stripe CSV payouts into cent-balanced QuickBooks Online and Xero journal CSVs plus 1099-K Excel workbooks. Enforces zero network uploads (`connect-src 'none'`) and works offline with no account required. (commercial, freemium; free preview and single-period export)
-- [**PDF Metadata Remover**](https://pdfmetadataremover.com/) - Browser-local tools for inspecting and removing common PDF metadata and cleaning supported image EXIF without uploading selected files. (proprietary)
-- [**PDFNova**](https://pdfnova-desk.pages.dev/) - Browser PDF tools (merge, split, compress, rotate, crop, delete pages, sign, watermark, PDF to image or text) in English and Arabic. Files are read by the page and never uploaded, no account is needed, and a service worker keeps tools you have opened working offline. (proprietary, free)
-- [**PortfolioTracker24**](https://portfoliotracker24.com/) - Stock and ETF portfolio tracker that keeps trades in the browser with no account, uses prices you enter yourself, and backs up to an Excel file you keep. Free web version; optional one-time $39 offline Windows app. (proprietary)
-- [**Remio**](https://remio.ai/) - Local-first AI memory and knowledge base desktop app that parses files, webpages, recordings, emails, messages, images, and notes into local indexes and vectors for faster personal context retrieval.
-- [**Rhizo**](https://rhizo.agentsmesh.app/en) - Local-first PDF, EPUB, and Markdown reading workspace with multi-parent concept maps, exact source backlinks, and built-in spaced repetition across Apple, Android, HarmonyOS, and Windows. Data stays on-device with no account required and optional iCloud, WebDAV, or S3 sync. (proprietary, freemium)
-- [**Ripple**](https://ripplefocus.github.io/en/) - Local-only focus and parental control for Android and iOS 16+. Blocks short-video feeds while keeping chat. Parent unlock codes and anti-uninstall. No account, no cloud. Free APK/IPA.
-- [**Orkas**](https://github.com/Orkas-AI/Orkas) - Open-source desktop AI workforce where a Commander coordinates specialist agents through one chat while conversations, files, agent configuration, and model keys stay on-device
-- [**ResumeForge**](https://github.com/magicapple123/ResumeForge) - Local-first AI job-hunting suite: resume generation, job/application tracking, and interview prep. SQLite storage, no cloud, no account (MIT)
-- [**ScopeForge**](https://scopeforge.app/) - Open-source, offline-ready B2B scope, proposal, invoice, and client portal suite with 150 templates and 152 global currencies. Runs entirely locally in the browser or as a standalone single-file HTML bundle with optional BYOK sync. (MIT)
-- [**Notesnook**](https://github.com/streetwriters/notesnook) - Privacy-focused, end-to-end encrypted note-taking app
-- [**ScopeLens**](https://github.com/livastic-vm1-primary/scope-lens) - Free MIT-licensed English/Korean browser tool for reviewing freelancer project briefs against eight scope topics and exporting on-device Markdown checklists. No account or hosted AI inference required.
-- [**Screenpipe**](https://github.com/screenpipe/screenpipe) - Local-first screen and audio history searchable through a timeline, local API, and MCP; source-available under the Screenpipe Commercial License. Raw history stays on-device by default; configured cloud AI, transcription, sync, and integrations can transmit context off-device.
-- [**Shared Tasks**](https://github.com/openlfcp/obsidian) - Obsidian plugin that shares one section of a note with another person's vault; ticks and edits sync both ways, including after offline edits. The rest of the vault stays local, and shared changes are end-to-end encrypted. Beta, desktop first. Apache-2.0.
-- [**Sponge**](https://sponge.computer) - Read-later library for articles and PDFs. A Mac or Linux computer you control captures a readable copy into a local SQLite library with offline search, highlights and notes, and optional sync is end-to-end encrypted for new libraries. Proprietary, free locally.
-- [**Stackboard**](https://github.com/swole/stackboard) - New tab page for Chrome, Edge and Brave that shows the browser's own bookmarks as a board of spaces and stacks. Everything stays in the browser's bookmarks and local storage, with no account and no server, and browser sync carries it between computers. Open source (MIT), with an optional paid tier.
-- [**TidGi**](https://github.com/tiddly-gittly/TidGi-Desktop) - Personal knowledge base with Git backup
-- [**TiddlyWiki**](https://github.com/Jermolene/TiddlyWiki5) - Self-contained JavaScript wiki
-- [**Volon**](https://github.com/danielgolden/volon) - Plain text, markdown-focused notes app
-- [**Weft**](https://wefthours.com) - Time tracker and invoicing app for freelancers who bill by the hour. Entries, clients and invoices are stored in the browser on your own device, it works offline as an installable web app, and there is no account or server for your data. (commercial, pay once; time tracking is free)
-- [**Yellow Tomato**](https://yellowtomato.app) - Pomodoro timer and distraction blocker for Chrome, iPhone and iPad. Sessions, tasks, streaks and stats are stored on the device, with no account and no server. (proprietary)
-- [**OATS**](https://github.com/ariso-ai/oats) - Open-source macOS meeting-notes app with live transcription, speaker labels, AI summaries, and optional fully offline on-device mode
-- [**VeilPress**](https://lukaslabs.top/veilpress) - Browser-local forensic PDF & scanned-document OCR redactor, Auto-PII scanner, and Bates exhibit studio. Files stay in browser RAM using self-hosted WebAssembly (pdf.js, Tesseract.js WASM OCR), works offline as an installable PWA, zero uploads and no account. (freemium, proprietary; free up to 5 pages/PDF)
-- [**Yuzool PDF Tools**](https://www.yuzool.com/pdf-tools/) - Browser PDF tools (fill in and sign, merge, compress) that work on the device, so files are never uploaded and no account is needed. (proprietary)
-- [**Inboxly**](https://actnow.dev/inboxly) - Native macOS email client with unified inbox, fast local search, keyboard-first triage, and local storage (15-day free trial, one-time purchase, beta, proprietary).
-- [**VoxtMini**](https://github.com/hehehai/VoxtMini) - Local-first macOS voice input app using on-device speech and LLM models to transcribe, translate, and rewrite in any app; no cloud or account required ([Website](https://actnow.dev/voxtmini)). Apache-2.0.
-- [**Infinity Vaults**](https://www.infinityvaults.com/) - Encrypted vault for iPhone that keeps photos, files, passwords, notes and AI chats on the device. No account or central server required. (proprietary, freemium).
-- [**Youtube Advanced Suite**](https://github.com/nicklaunches/youtube-advanced-suite) - Captures your own YouTube Studio channel analytics into a SQLite history on your machine; the dashboard, CSV/JSON/NDJSON export and a read-only MCP server for AI agents all work offline from that local data, and only a capture goes online. Unofficial, not affiliated with YouTube or Google (MIT)
-- [**PayDesk Studio**](https://vutantai95.github.io/paydesk-tools/) - Offline-first browser invoicing, bulk EMVCo VietQR, and Web3 crypto payment-link toolkit that runs 100% locally in the browser with zero server uploads or accounts required ([GitHub](https://github.com/vutantai95/paydesk-tools)). MIT / freemium.
-- [**Stenografista**](https://github.com/pantafive/stenografista) - macOS call recorder that keeps recordings on the Mac and transcribes them, labels speakers and writes summaries with local models; no account or cloud service.
-- [**BillWrapped 2026**](https://dreamt-deer-waking-fish.github.io/billwrapped-2026/) - Zero-upload browser-local personal finance analyzer that merges WeChat Pay (UTF-8) and Alipay (native GBK decoding) annual CSV statements on-device, deduplicates internal transfers, and renders shareable 9:16 year-in-review cards (MIT).
-
-### Design & Creative
-
-- [**Pic2Vector**](https://pic2vector.com/) - Free browser-local PNG/JPG/WebP→layered SVG converter. Tracing runs on-device with WebAssembly (vtracer); images never uploaded; no account. (proprietary)
-- [**Backbeat Forge**](https://hannes-software.com/backbeat-forge/) - Offline native desktop drum transcription workbench that separates drum tracks locally into editable 5-line drum sheet music, a 10-piece groove grid, Drumless backing stems, and MusicXML/MIDI/PDF exports with no cloud upload or account. (proprietary, free Community Edition)
-- [**BoardEject**](https://github.com/royalpinto007/boardeject) - Local-first open-source Apple Freeform export and archival tool. Board data and assets remain on the user's Mac, with no account or cloud processing required.
-- [**DESIGN:OS Studio**](https://github.com/jangtrinh/design-os-studio) - Native desktop design editor that opens and saves .fig files on your device with no account or cloud, and a local MCP server so a coding agent can edit the open file. No telemetry. Free, source-available (PolyForm Shield 1.0.0).
-- [**Galta**](https://github.com/aha-labs-hq/galta) - AI canvas in a Chrome or Dia side panel for collecting web references with their sources; canvases, versions and conversations stay on the user's computer and work offline, and an agent (ChatGPT through Codex, or Claude Code) is optional. Open source (AGPL-3.0).
-- [**LocalFileKit**](https://www.getlocalfilekit.com/) - Browser-based image, audio/video and PDF tools (compress, resize and convert JPG, PNG, WebP and AVIF; MP4 to MP3, video compression and video to GIF; merge, split and rotate PDFs). Files are processed on the device and never uploaded, and no account is needed. Installable as a PWA, and pages already opened keep working offline. Free, ad-supported (proprietary).
-- [**LocalSR**](https://github.com/HerRei/local-upscale) - Desktop and phone app that upscales and restores photos and videos with AI models running on the device. Files are never uploaded and there is no account; models download once, then it works offline. MIT
-- [**mp4mini**](https://mp4mini.com/) - Browser-local video compressor that shrinks clips to exact target sizes (8, 10, 20, 25, or 50 MB presets for Discord, GitHub, WhatsApp, and email) using WebCodecs and FFmpeg.wasm. Videos are processed on-device and never uploaded; no account and no watermark. (proprietary, free)
-- [**PeelMyVideo**](https://peelmyvideo.com) - Browser-local green/blue-screen chroma key for video and images, with a keyframe editor and transparent WebM or PNG-sequence export. Files never leave the device; no account. (proprietary)
-- [**Penpot**](https://github.com/penpot/penpot) - Open-source design and prototyping platform (local-first capable)
-- [**Play Color by Number**](https://playcolorbynumber.com) - Browser-based dual-engine (pixel grid + smooth vector) color-by-number studio with 66 palettes, printable PDF worksheet export, and local photo-to-color-by-number conversion. All processing and save progress stay locally on device with zero uploads, no account, and no ads. Proprietary, free.
-- [**PrivCAD**](https://privcad.com/) - Browser-local CAD & 3D engineering workbench (STEP/IGES via self-hosted OpenCASCADE WASM in a Web Worker, plus pure-JS STL repair, quadric decimation, DXF-to-SVG, and G-Code) with 0 bytes uploaded. (proprietary)
-- [**Quick Image Kit**](https://quickimagekit.com/) - Browser-local image compressor, resizer, converter, cropper and favicon generator, with exact-KB presets and exam photo/signature workflows. Files never leave the device and no account is required. (proprietary)
-- [**Stayput**](https://stayput.dev/) - Image, PDF, audio and video tools (convert, compress, trim, remove backgrounds) that run in the browser, so files stay on the device and are not uploaded. Works offline after one visit (AI-model tools need one online run first), with no account and a self-hosted, cookie-free usage counter. Open source (MIT).
-- [**STL Repair Lab**](https://stlrepairlab.com/) - Browser-local 3D print mesh repair (`manifold-3d` WebAssembly), 3MF/STL/OBJ conversion, STEP export tolerance calculator, and G-code layer viewer. All geometry runs in a local Web Worker with zero file uploads, no account, and works offline after load; companion Node.js CLI is open source ([MIT](https://github.com/jerryjiao/stl-mesh-audit)). Free.
-- [**Story Loom**](https://hannes-software.com/story-loom/) - Offline Fountain and Final Draft (.fdx) screenplay editor with bundled local multi-character stereo table reads and formatted PDF export.
-- [**TinyBench.Tools**](https://github.com/techeretic/TinyBench.Tools) - 106 browser tools for PDFs, images, audio and video, code and text, plus on-device AI (transcription, OCR, background removal, translation). Files are processed on the device and never uploaded, there is no account, the whole site works offline after one visit, and it can be self-hosted with one Docker image ([Website](https://tinybench.tools)). Source-available (FSL-1.1-ALv2).
-- [**TabLinkPDF**](https://tablinkpdf.com/) - Browser-local PDF merger and bulk hyperlink generator for iPad digital planners (GoodNotes 6, Notability, Apple Books) with a virtual iPad tap-target auditor (>=36pt). PDFs stay in local browser memory under Content-Security-Policy connect-src 'none' with no account or server upload; client-side source is on GitHub (MIT). (commercial, freemium)
-- [**tldraw**](https://github.com/tldraw/tldraw) - Infinite canvas SDK with local-first multiplayer
-- [**ToHD**](https://tohd.video/) - Browser-local AI video upscaler that turns 360p and 480p clips into 720p or 1080p with Real-ESRGAN on the user's own GPU through WebGPU; the video stays on the device and no account is needed. The in-browser engine is open source (MIT), optional cloud processing is paid. (proprietary, free in the browser)
-- [**TrueDraft CAD**](https://www.truedraftcad.com) - Open-source browser-native 2D/3D architectural floor plan CAD studio with local auto-save, AutoCAD DXF import/export, scaled Blueprint PDFs, and watertight 3D-print STL export—no account required to draft. (AGPL-3.0)
-### Development Tools
-
-- [**Linear**](https://linear.app/) - Issue tracking with exceptional offline support (proprietary)
-- [**Claw Task Hub**](https://github.com/Catfish-75/claw-task-hub) - Local-first, SQLite-backed task hub for AI agents and agentic harness workflows
-- [**Chat Export**](https://github.com/svergio/chat-export-server) - Local-first MCP + Chrome extension for exporting and driving logged-in LLM chats on 127.0.0.1 with no vendor API cloud (MIT)
-- [**Tree Ring Memory**](https://github.com/TerminallyLazy/Tree-Ring-Memory) - Local-first, SQLite/FTS-backed memory lifecycle CLI/TUI for AI agents with explicit recall, redaction, deletion, audit, consolidation, and JSON export.
-- [**kgai**](https://github.com/kgaidev/kgai) - Local-first, append-only decision memory for AI dev teams; Claude Code plugin plus kg CLI, syncs through your own S3 bucket (MIT)
-- [**CompozyOS**](https://github.com/compozy/compozy) - Local-first agent operating system with loops, schedules, shared memory and approvals (MIT)
-- [**YYLO**](https://github.com/yylo-dev/yylo) - Local-first, git-native orchestrator for AI coding agents: Kanban, tasks and receipt-backed evidence stored in the repo, typed merges across agent worktrees, no cloud (MIT)
-- [**Radicle**](https://github.com/radicle-dev/radicle-interface) - P2P code collaboration built on Git
-- [**Seqora**](https://seqora.dev/) - Desktop client for PostgreSQL, MySQL, MariaDB and SQLite. Connections and query history stay in an encrypted store on your disk, with no account and no cloud sync (proprietary, free plan with paid Pro)
-- [**sqlite-graph-memory**](https://github.com/tonydzi/sqlite-graph-memory) - Agent memory over your own markdown or Obsidian notes, kept in one local SQLite file with wikilinks as the graph; serves Claude Code, Cursor and Codex over MCP. MIT.
-- [**Verre**](https://github.com/EveningStudy/verre) - Native Rust desktop and web workspace for running Claude Code, Codex and 20 ACP coding agents in one window. Sessions, wire logs and optional offline voice models stay on your machine under ~/.verre, with no account, cloud backend or telemetry (MIT)
-- [**Wayfarer**](https://wayfarer.ashwinsathian.com) - API client that opens in a browser tab. Collections, history and an encrypted secrets vault stay in IndexedDB, it loads offline after one visit, and there is no account or backend (MIT)
-- [**Praxi-Bot**](https://emreocel.com/en/projects/praxi-bot/) - Local-first, open-source desktop AI agent written in Rust and Tauri; a daemon on the user's machine runs agents that work with files, the shell, the browser and desktop apps, and a permission engine checks every tool call before it runs. Apache-2.0.
-
-### Communication
-
-- [**Secure Scuttlebutt**](https://github.com/ssbc/ssb-server) - P2P communication protocol and social network
-- [**Berty**](https://github.com/berty/berty) - Privacy-first messaging app with offline-first capabilities
-
-### Health & Fitness
-
-- [**Biomarker Tracker**](https://github.com/ai-2070/biomarker-tracker) - Desktop app for tracking blood tests and body measurements over the years. Each person is a folder on your computer, with no account or cloud backend (MIT)
-- [**Bloodboy**](https://github.com/ashugaev/bloodboy-biomarkers-tracker) - Browser app for tracking blood test results and charting biomarker trends. Stores records in IndexedDB, supports local export, and uses a user-supplied OpenAI key for PDF extraction (AGPL-3.0)
-- [**CuidaLocal**](https://github.com/marcosmmjr2023/kit-organizacao-cuidados) - Offline PWA for family care coordination. Appointments, medications, contacts, and notes stay in browser local storage, with no account or backend
-- [**Lightweight Baby**](https://lightweight.h0b0.dev/) - Gym workout log for iOS where every set is stored in a database on the phone, with no account, no server and no sync. Full backup file and CSV export (proprietary, free)
-- [**nobro.app**](https://nobro.app/) - Minimalist offline-first workout program tracker. State and editable program live in localStorage, no backend. PWA, 11 locales
-- [**OpenMat Live**](https://openmatlive.com/) - Offline-first US high school folkstyle wrestling tournament platform (live brackets, matside scorekeeping, and HDMI TV scoreboards) storing signed tournament snapshots in browser DuckDB-Wasm OPFS and syncing over LAN/WebRTC when gym Wi-Fi drops. No spectator accounts required.
-
-### Games & Tabletop
-
-- [**Bridge Stress Test**](https://antgames.ai/play/bridge-stress-test/) - 3D railway bridge physics puzzle and custom level editor running client-side in WebGL2 across 55 levels, with progress and custom bridges stored locally in the browser and no account required (free, proprietary)
-- [**Gnasher's Grimoire**](https://longislanddungeonmaster.com/grimoire) - Dungeon Master's screen for tabletop D&D in a single HTML file that runs offline with no server and no account; bundles the SRD 5.2.1, a combat tracker and a battle map with fog, and imports PDFs, Markdown and Obsidian vaults (free, proprietary)
-- [**Parlour**](https://github.com/braedonsaunders/parlour) - Card table with nineteen games that runs in the browser or as a Tauri desktop app with no backend and no account; solo play against bots works fully offline, friend rooms connect peer-to-peer over end-to-end encrypted WebRTC, and profile, stats and rivalries stay on the device (MIT)
-- [Dental Ark](https://hannes-software.com/dental-ark/) - Local-first offline dental clinic management desktop application (patients, appointments, FDI tooth charting, billing, and local backups with zero cloud subscription; Windows & Linux, free Community Edition).
-
-## Frameworks & Platforms
-
-### Full-Stack Frameworks
-
-- [**ElectricSQL**](https://github.com/electric-sql/electric) - Local-first sync layer for Postgres with React hooks
-- [**Jazz**](https://github.com/gardencmp/jazz) - Instant sync with collaborative values as the core primitive
-- [**Replicache**](https://github.com/rocicorp/replicache) - Fast, easy local-first with optimistic UI
-- [**PowerSync**](https://github.com/powersync-ja/powersync-js) - Real-time sync layer for SQLite on edge/mobile
-- [**Triplit**](https://github.com/aspen-cloud/triplit) - Full-stack database with built-in sync and optimistic updates
-- [**Verdant**](https://github.com/a-type/verdant) - Framework for local-first React applications
-- [**VLCN (cr-sqlite)**](https://github.com/vlcn-io/cr-sqlite) - Convergent, replicated SQLite for distributed apps
-- [**Zero**](https://github.com/rocicorp/zero) - Local-first, reactive database sync for TypeScript
-- [**Pulsify**](https://pulsify.cloud) - Typed CRDT documents for TypeScript, with local persistence (IndexedDB, Electron, Tauri) and sync through a self-hosted server (PostgreSQL, SQLite, RocksDB) or the managed Pulsify Cloud. Apache-2.0 ([repo](https://github.com/Gin-Quin/pulsify))
-- [**Ditto**](https://github.com/getditto/ditto) - P2P database for edge and mobile (commercial)
-- [**Vibes DIY**](https://vibes.diy/) - Describe an app in a sentence and get a web app whose database is a local replica on each device, synced live between users ([how it works](https://good.vibes.diy/blog/where-your-data-lives)) (proprietary)
-
-### Starter Kits & Boilerplates
-
-- [**DIPLOMATIC**](https://github.com/diplomatic-app/diplomatic) - Zero-to-lofi starter with auth and sync
-- [**Socket Supply**](https://github.com/socketsupply/socket) - Framework for local-first P2P applications
-- [**Instant**](https://github.com/instantdb/instant) - Client-side database with zero-latency writes
-
-## CRDT Libraries
-
-### Production-Ready
-
-- [**Automerge**](https://github.com/automerge/automerge) - JSON-like CRDT for concurrent editing
-- [**Yjs**](https://github.com/yjs/yjs) - High-performance CRDT for shared editing
-- [**Loro**](https://github.com/loro-dev/loro) - Reimagined CRDT framework with time-travel and rich-text
-- [**diamond-types**](https://github.com/josephg/diamond-types) - Experimental high-performance CRDT
-
-### Specialized
-
-- [**Automerge-Repo**](https://github.com/automerge/automerge-repo) - Batteries-included Automerge with networking
-- [**y-crdt**](https://github.com/y-crdt/y-crdt) - Rust port of Yjs
-- [**y-sweet**](https://github.com/drifting-in-space/y-sweet) - Yjs sync backend as a service
-- [**SyncedStore**](https://github.com/YousefED/SyncedStore) - Yjs with an easy state-based API
-
-## Database Solutions
-
-### Embedded Databases
-
-- [**RxDB**](https://github.com/pubkey/rxdb) - Reactive, offline-first database for JavaScript
-- [**PGlite**](https://github.com/electric-sql/pglite) - Lightweight Postgres in WASM for the browser
-- [**SQLite WASM**](https://github.com/sqlite/sqlite-wasm) - Official SQLite compiled to WebAssembly
-- [**WatermelonDB**](https://github.com/Nozbe/WatermelonDB) - Reactive database for powerful React/React Native apps
-- [**absurd-sql**](https://github.com/jlongster/absurd-sql) - SQLite for the web with IndexedDB backend
-- [**DuckDB-WASM**](https://github.com/duckdb/duckdb-wasm) - Analytical database in the browser
-
-### Graph & Document Databases
-
-- [**Gun**](https://github.com/amark/gun) - Decentralized graph database
-- [**OrbitDB**](https://github.com/orbitdb/orbit-db) - P2P database on IPFS
-- [**Fireproof**](https://github.com/fireproof-storage/fireproof) - Embeddable CRDT database with verifiable storage
-- [**MongoLite**](https://github.com/semics-tech/mongolite) - MongoDB driver API on SQLite that runs in Node, the browser (sql.js) and Cloudflare Durable Objects, with optional replication to MongoDB or HTTP (MIT)
-
-## Sync & Networking
-
-### Sync Engines
-
-- [**Automerge-Repo**](https://github.com/automerge/automerge-repo) - Complete sync solution for Automerge
-- [**Partykit**](https://github.com/partykit/partykit) - Multiplayer infrastructure with local-first patterns
-- [**Liveblocks**](https://github.com/liveblocks/liveblocks) - Real-time collaboration infrastructure
-- [**Evolu**](https://github.com/evoluhq/evolu) - Local-first platform with E2E encryption
-- [**ZamSync**](https://github.com/Etoile-Bleu/ZamSync) - Offline-first WAL sync engine in Rust for unreliable networks. HLC ordering, Version Vector deduplication, mTLS, ChaCha20-Poly1305 encryption at rest, static binary for ARM/IoT.
-- [**Offline-first Cache Sync**](https://github.com/cherrypick-agency/synchronize_cache) - Offline-first Flutter/Drift sync engine using an outbox, push/pull, and configurable conflict resolution.
-- [**OpenLFCP**](https://openlfcp.org) - Open protocol for local-first sharing of a piece of a document between apps: changes are end-to-end encrypted and signed on the device, and the relay server stores only ciphertext. TypeScript and Rust SDKs over Automerge, self-hostable server. Apache-2.0.
-- [**HoldSend**](https://github.com/zyakuhq/holdsend) - Outbox library that keeps what a person writes on the device while offline and publishes each item exactly once when the connection returns, with one idempotency key per item. Web (IndexedDB) and React Native stores, early (0.2), Apache-2.0.
-
-### P2P Protocols
-
-- [**Hypercore Protocol**](https://github.com/hypercore-protocol/hypercore) - Distributed append-only log
-- [**IPFS**](https://github.com/ipfs/ipfs) - P2P hypermedia protocol
-- [**libp2p**](https://github.com/libp2p/js-libp2p) - Modular P2P networking stack
-- [**NET**](https://github.com/ai-2070/net) - End-to-end encrypted mesh where every device is an equal peer, with no server or coordinator. Nodes discover each other by capability and exchange events, typed RPC and durable logs, including from a browser tab over WebRTC (MIT OR Apache-2.0)
-- [**WebRTC**](https://webrtc.org/) - Direct peer-to-peer communication in browsers
-- [**Hyperswarm**](https://github.com/hyperswarm/hyperswarm) - P2P networking stack
-
-## Authentication & Authorization
-
-- [**Lucia**](https://github.com/lucia-auth/lucia) - Simple, flexible auth for TypeScript
-- [**NextAuth.js**](https://github.com/nextauthjs/next-auth) - Authentication for Next.js with offline support
-- [**Clerk**](https://clerk.com/) - Modern auth with offline-first capabilities
-- [**Amplify Auth**](https://github.com/aws-amplify/amplify-js) - AWS authentication with offline support
-
-## File Systems & Storage
-
-### Virtual File Systems
-
-- [**BrowserFS**](https://github.com/jvilk/BrowserFS) - Unix-like file system for the browser
-- [**Filer**](https://github.com/filerjs/filer) - POSIX-like file system for browsers
-- [**LightningFS**](https://github.com/isomorphic-git/lightning-fs) - Simple file system for isomorphic-git
-
-### Storage Abstractions
-
-- [**localforage**](https://github.com/localForage/localForage) - Offline storage with simple localStorage API
-- [**idb**](https://github.com/jakearchibald/idb) - IndexedDB wrapper with promises
-- [**Dexie.js**](https://github.com/dexie/Dexie.js) - Minimalistic IndexedDB wrapper
-- [**IndexedDB API**](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) - Native browser storage
-
-## Developer Tools
-
-### Debugging & Monitoring
-
-- [**Automerge DevTools**](https://github.com/automerge/automerge-devtools) - Chrome extension for Automerge
-- [**Y-WebRTC Monitor**](https://github.com/yjs/y-webrtc) - Network monitor for Yjs
-
-### Testing
-
-- [**fake-indexeddb**](https://github.com/dumbmatter/fakeIndexedDB) - IndexedDB implementation for testing
-- [**MSW**](https://github.com/mswjs/msw) - API mocking for offline scenarios
-
-### CLI Tools
-
-- [**DiffToRule**](https://github.com/codercor/difftorule) - Local-first browser workbench and CLI that turns before-and-after ERP spreadsheets into deterministic CTE SQL, counterfactual Q(x) clarification, and governed 3-lane workflows (MIT)
-- [**irs-1099-iris-cli**](https://github.com/hanzili/irs-1099-iris-cli) - Offline, zero-dependency Node.js CLI and library for 2026 1099-NEC/MISC vendor classification, local EIN/SSN/ITIN validation with TTIN masking, and IRS IRIS Pub. 5717 CSV batching so taxpayer data never leaves disk (MIT)
-- [**isomorphic-git**](https://github.com/isomorphic-git/isomorphic-git) - Pure JavaScript Git implementation
-- [**podfreeze**](https://github.com/ntoledo319/podfreeze) - Offline, zero-dependency CLI and client-side browser scanner that audits iOS `Podfile` and `Podfile.lock` dependencies for CocoaPods trunk-freeze exposure so manifests never leave the device (MIT)
-- [**sql.js**](https://github.com/sql-js/sql.js) - SQLite compiled to JavaScript
-- [**takhrij**](https://github.com/codercor/takhrij) - Offline deterministic Rust and WebAssembly citation verifier, SARIF 2.1.0 linter, and read-only MCP server for Quranic verses and classical Arabic hadiths with zero network or LLM calls (MIT)
-
-## Educational Resources
-
-### Tutorials & Guides
-
-- [**localfirstweb.dev**](https://localfirstweb.dev/) - Comprehensive local-first web guide
-- [**CRDT.tech**](https://crdt.tech/) - Educational resource on CRDTs
-- [**Automerge Tutorial**](https://automerge.org/docs/tutorial/) - Official Automerge guide
-
-### Community
-
-- [**Local-First Web Discord**](https://discord.gg/localfirst) - Active community discussions
-- [**lofi.so**](https://lofi.so/) - Links and resources for local-first software
-
-### Example Apps
-
-- [**Automerge Examples**](https://github.com/automerge/automerge/tree/main/examples) - Official examples
-- [**Yjs Demos**](https://github.com/yjs/yjs-demos) - Various Yjs implementations
-- [**Jazz Examples**](https://github.com/gardencmp/jazz/tree/main/examples) - Jazz framework demos
-
-## Related Projects
-
-### Curated Lists
-
-- [**schickling/awesome-local-first**](https://github.com/schickling/awesome-local-first) - Another awesome list
-- [**zhongkechen/awesome-local-first**](https://github.com/zhongkechen/awesome-local-first) - Additional resources
-- [**radical-data/awesome-local-first**](https://github.com/radical-data/awesome-local-first) - Focus on data sovereignty
-
-### Research Groups
-
-- [**Ink & Switch**](https://www.inkandswitch.com/) - Research lab exploring local-first concepts
-- [**Martin Kleppmann**](https://martin.kleppmann.com/) - Academic research on CRDTs and distributed systems
+> **Contributions are closed.** This repository no longer accepts pull requests or project submissions. Please read the [contribution policy](#-contributing) below.
 
 ---
 
-## Contributing
+## 🧩 Core Resources
 
-Contributions welcome! Star the repo, then read the [contribution guidelines](CONTRIBUTING.md) before opening a pull request. All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+### Foundational Articles
+- [Local-First Software](https://www.inkandswitch.com/local-first/) – The original article introducing local-first principles by Ink & Switch
+- [Building Local-First Software](https://martin.kleppmann.com/papers/local-first.pdf) – Academic paper on local-first principles
+- [Why Haven't Local-First Apps Taken Off? (2025)](https://marcobambini.substack.com/p/why-local-first-apps-havent-become) – Examines distributed complexity and adoption barriers
+- [I Was Wrong. CRDTs Are the Future](https://josephg.com/blog/crdts-are-the-future/) – Joseph Gentle (ex-Google Wave) on why he abandoned OT for CRDTs
+- [You Might Not Need a CRDT](https://jamsocket.com/blog/you-might-not-need-a-crdt) – When CRDTs are overkill and alternative sync approaches
+- [Local, First, Forever](https://tonsky.me/blog/crdt-filesync/) – Tonsky on building local-first sync on top of plain file storage
+- [Home-Cooked Software and Barefoot Developers](https://maggieappleton.com/home-cooked-software) – Maggie Appleton on personal, local software enabled by AI
 
-## License
+### Architecture & Implementation
+- [Are Sync Engines the Future of Web Applications?](https://dev.to/isaachagoel/are-sync-engines-the-future-of-web-applications-1bbi) – Deep dive into sync engine design
+- [Building Data-Centric Apps with a Reactive Relational Database](https://riffle.systems/essays/prelude) – Reactive DB patterns by Riffle
+- [End-to-End Encryption in the Browser](https://blog.excalidraw.com/end-to-end-encryption/) – E2E encryption technical breakdown
+- [Designing Data Structures for Collaborative Apps](https://mattweidner.com/2022/02/10/collaborative-data-design.html) – Practical guide to CRDT structure design
+- [How CRDTs and Sync Engines Keep Realtime Lists Ordered with Fractional Indexing](https://liveblocks.io/blog/how-crdts-and-sync-engines-keep-realtime-lists-ordered-with-fractional-indexing) – Liveblocks walkthrough of fractional indexing for conflict-free ordering of items in collaborative lists
+- [Beehive (Ink & Switch 2024)](https://www.inkandswitch.com/beehive/) – Decentralized access control and convergent capabilities
+- [Ossa Protocol (2025)](https://ossa.dev) – Open universal sync protocol for local-first interoperability
+- [Implementing Local-First Architecture: A CTO's Guide](https://blog.4geeks.io/implementing-local-first-architecture-a-ctos-guide-to-performance-resilience-and-data-sovereignty/) – Practical guide covering schema migrations, encryption, and the server's changed role
+- [Building More Resilient Local-First Software with atproto](https://jakelazaroff.com/words/building-more-resilient-local-first-software-with-atproto/) – Jake Lazaroff on using atproto as a sync-server foundation for local-first apps
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+### Ink & Switch Research
+- [Peritext: A CRDT for Rich-Text Collaboration](https://www.inkandswitch.com/peritext/) – Novel algorithm for merging concurrent rich-text edits
+- [Pushpin: Towards Production-Quality P2P Collaboration](https://www.inkandswitch.com/pushpin/) – Lessons from building a fully peer-to-peer collaborative corkboard
+- [Project Cambria: Translate Your Data with Lenses](https://www.inkandswitch.com/cambria/) – Bidirectional schema evolution for local-first apps
+- [Upwelling: Real-time Collaboration + Version Control](https://www.inkandswitch.com/upwelling/) – Combines CRDT collaboration with branch-like "layers" for writing privacy
+- [Patchwork: Towards Universal Version Control](https://www.inkandswitch.com/patchwork/notebook/) – Branching, diffing, and history for all kinds of apps beyond code
 
-To the extent possible under law, the contributors have waived all copyright and related rights to this work.
+### Performance & UX
+- [Why Superhuman Is Built for Speed](https://blog.superhuman.com/superhuman-is-built-for-speed/) – Applying the 100 ms rule
+- [A Gentle Introduction to CRDTs](https://vlcn.io/blog/gentle-intro-to-crdts.html) – Beginner-friendly CRDT explanation
+- [CRDTs Go Brrr](https://josephg.com/blog/crdts-go-brrr/) – Deep dive into CRDT performance optimizations
+- [Are CRDTs Suitable for Shared Editing?](https://blog.kevinjahns.de/are-crdts-suitable-for-shared-editing) – Yjs creator benchmarks CRDT overhead
+
+### Video Content
+- [What Is Local First?](https://www.youtube.com/watch?v=KrPsyr8Ig6M) – Overview by Peter van Hardenberg
+- [Local-First Development](https://www.youtube.com/watch?v=NMq0vncHJvU) – Introduction to local-first concepts
+- [Local-First Conf 2024](https://www.youtube.com/@localfirstconf/videos) – Full conference playlist
+- [SyncConf 2025 (Preview)](https://localfirstconf.com/syncconf2025) – Conference focused on synchronization
+- [CRDTs for Mortals – James Long (dotJS 2019)](https://www.youtube.com/watch?v=iEFcmfmdh2w) – Approachable intro to CRDTs through building a personal finance app
+- [CRDTs: The Hard Parts – Martin Kleppmann (Hydra 2020)](https://www.youtube.com/watch?v=x7drE24geUw) – Real-world CRDT challenges: move operations, interleaving, and performance
+- [Practical CRDTs – Schalk Venter](https://www.youtube.com/watch?v=aSbpYCG1eDE) – Applied walkthrough of CRDTs in local-first architecture
+
+### Blog Series & Deep Dives
+- [Jared Forsyth's Local-First Database Series](https://jaredforsyth.com/tags/local-first/) – Evaluations of local-first databases against core criteria
+- [Bartosz Sypytkowski's CRDT Blog Series](https://www.bartoszsypytkowski.com/tag/crdt/) – 22-post series covering state-based and operation-based CRDTs
+- [The Spectrum of Local First Libraries](https://tolin.ski/posts/local-first-options) – Practical comparison of Triplit, Evolu, Zero, LiveStore, and others
+- [Comparing Local-First Frameworks (Neon)](https://neon.com/blog/comparing-local-first-frameworks-and-approaches) – Technical comparison of local-first frameworks
+- [Choosing a Sync Engine in 2026](https://johnny.sh/blog/choosing-a-sync-engine-in-2026/) – First-hand selection guide across modern sync engines
+
+---
+
+## ⚙️ Development Tools & Libraries
+
+### Database Solutions
+- [Electric SQL](https://electric-sql.com/) – Sync Postgres data into local apps with offline support
+- [WatermelonDB](https://watermelondb.dev) – Reactive DB for React / React Native
+- [Fireproof](https://use-fireproof.com/) – Browser-native local-first database
+- [Evolu](https://www.evolu.dev/) – Type-safe offline-first database with sync
+- [Dexie.js](https://dexie.org/) – IndexedDB wrapper with sync
+- [TanStack DB (2025)](https://tanstack.com/db) – Reactive client-side data layer with optimistic mutations and sync engine support
+- [LiveStore (2024)](https://livestore.dev) – Event-sourced local-first framework using in-memory SQLite
+- [Triplit](https://triplit.dev) – Full-stack sync engine + database (acquired by Supabase 2025)
+- [InstantDB (2024)](https://www.instantdb.com/) – Firebase-style backend with offline & real-time sync
+- [Zero (2024)](https://zero.rocicorp.dev) – Reactive sync engine from the Replicache team
+- [RxDB](https://rxdb.info) – Reactive NoSQL DB with replication, encryption, multi-tab
+- [PowerSync](https://www.powersync.com) – Offline-first sync engine for mobile/web
+- [Y-Sweet](https://github.com/jamsocket/y-sweet) – Open-source Yjs sync and persistence server (self-hosted)
+- [Turso Sync (2025)](https://turso.tech) – Sync local SQLite with edge-hosted SQLite
+- [PouchDB](https://pouchdb.com) – Classic offline-first JS database with CouchDB sync
+- [GUN.js](https://gun.js.org) – Decentralized P2P graph database with CRDT-based conflict resolution
+- [OrbitDB](https://github.com/orbitdb/orbitdb) – Serverless P2P database on IPFS using Merkle-CRDTs
+- [cr-sqlite (Vulcan)](https://github.com/vlcn-io/cr-sqlite) – SQLite extension adding CRDT-based multi-writer replication
+- [libSQL](https://github.com/tursodatabase/libsql) – Open-source SQLite fork with embedded replicas for local-first reads
+- [PGlite](https://github.com/electric-sql/pglite) – Embeddable Postgres in WASM with reactive live queries, multi-tab worker support, and full SQL
+- [Turbolite](https://github.com/russellromney/turbolite) – SQLite VFS enabling sub-100ms cold JOIN queries against S3 with page-level compression and encryption
+- [VelesDB](https://github.com/cyberlife-coder/VelesDB) – Local-first vector + graph + columnar database written in Rust (~6MB binary). Source-available (Elastic License 2.0)
+
+### State Management & Sync
+- [Legend State](https://github.com/LegendApp/legend-state) – Reactive state with persistence
+- [Replicache](https://replicache.dev) – Client-side sync with conflict resolution (maintenance mode; see Zero)
+- [Tinybase](https://github.com/tinyplex/tinybase) – Reactive data store & sync engine
+
+### CRDT Libraries
+- [Automerge](https://automerge.org) – CRDT library with fast binary format & WASM support (v3.0 with 10x memory reduction)
+- [Yjs](https://docs.yjs.dev/) – High-performance CRDT framework
+- [Loro](https://loro.dev/) – JSON and rich-text CRDT
+- [Collabs](https://collabs.readthedocs.io/en/latest/) – Composable CRDTs from CMU (low activity)
+- [Diamond Types](https://github.com/josephg/diamond-types) – High-performance Rust CRDT for text editing (WIP)
+- [json-joy](https://github.com/streamich/json-joy) - New modern high-performance JSON and rich-text CRDT, values speed and correctness, has bindings to most plain text and rich-text editors
+
+### Frameworks & Platforms
+- [Jazz (CoJSON)](https://jazz.tools) – Local-first framework with built-in auth, sync, permissions, and E2E encryption
+- [DXOS](https://dxos.org) – Open-source P2P framework with ECHO reactive DB and HALO decentralized identity
+- [Verdant](https://verdant.dev) – IndexedDB-powered storage, sync, and real-time collaboration for local-first web apps
+- [Liveblocks](https://liveblocks.io) – Real-time collaboration SDK with presence, storage, and Yjs-backed sync (cloud-hosted)
+- [PartyKit (Cloudflare)](https://partykit.io) – Edge-deployed stateful servers for real-time multiplayer apps (cloud-hosted)
+- [Hocuspocus](https://github.com/ueberdosis/hocuspocus) – Yjs WebSocket backend with persistence and authorization
+- [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/) – Edge-deployed stateful primitives with built-in SQLite (cloud infrastructure)
+- [Earthstar](https://earthstar-project.org) – Offline-first P2P sync protocol for small-group collaboration
+
+### P2P & Networking
+- [libp2p](https://libp2p.io) – Modular P2P networking stack supporting TCP, QUIC, WebRTC, and WebTransport
+- [Hypercore / Hyperswarm](https://github.com/holepunchto) – Append-only log with DHT-based peer discovery and hole-punching
+- [Pear Runtime (Holepunch)](https://pears.com) – Zero-infrastructure P2P runtime for desktop, mobile, and terminal apps
+- [Socket Runtime](https://socketsupply.co) – P2P runtime turning web apps into native apps with built-in peer networking
+- [Iroh](https://github.com/n0-computer/iroh) – QUIC-based Rust library for P2P connectivity with relay fallback
+- [IPFS](https://ipfs.tech) – Content-addressed P2P storage and distribution protocol
+- [Syncthing](https://syncthing.net) – Open-source continuous P2P file synchronization with E2E encryption
+- [ZamSync](https://github.com/Etoile-Bleu/ZamSync) -- Offline-first WAL sync engine in Rust for constrained networks. HLC ordering, Version Vector deduplication, mTLS, ChaCha20-Poly1305 encryption at rest, static binary under 5 MB for ARM.
+- [Nostr](https://github.com/nostr-protocol/nostr) – Open relay-based protocol for decentralized publishing
+- [AT Protocol](https://atproto.com) – Bluesky's protocol with self-authenticating data and portable identity
+- [Matrix](https://matrix.org) – Open decentralized protocol for secure, federated real-time communication with E2E encryption
+- [Braid HTTP](https://braid.org) – IETF draft extending HTTP into a state synchronization protocol
+
+### Mobile-Specific
+- [Couchbase Lite](https://www.couchbase.com/products/lite/) – Embedded NoSQL database for mobile/IoT with offline-first operation and P2P sync
+- [ObjectBox](https://objectbox.io) – High-performance on-device database with built-in data sync for mobile, IoT, and edge (sync is commercial)
+
+### Auth & Identity
+- [UCAN](https://ucan.xyz) – Trustless, offline-capable, delegated authorization tokens using DIDs
+- [DID (Decentralized Identifiers)](https://www.w3.org/TR/did-1.1/) – W3C standard for verifiable, self-sovereign digital identity
+
+### Security & Encryption
+- [OpenMLS](https://openmls.tech) – Rust implementation of the Messaging Layer Security (MLS) protocol for E2E encrypted group communication
+- [MLS Protocol (RFC 9420)](https://datatracker.ietf.org/doc/rfc9420/) – IETF standard for scalable E2E encrypted group messaging
+- [Notes on CRDTs + E2E Encryption](https://kerkour.com/crdt-end-to-end-encryption-research-notes) – Practical research notes on combining CRDTs with encryption
+
+---
+
+## 💡 Real-World Examples
+
+### Case Studies
+- [Figma's Multiplayer Technology](https://www.figma.com/blog/how-figmas-multiplayer-technology-works/) – Real-time collaboration internals
+- [Figma: Making Multiplayer More Reliable](https://www.figma.com/blog/making-multiplayer-more-reliable/) – Write-ahead log and reliability improvements
+- [Notion's WASM SQLite](https://www.notion.com/blog/how-we-sped-up-notion-in-the-browser-with-wasm-sqlite) – Browser local-DB performance
+- [Trello's Offline Architecture](https://www.atlassian.com/blog/atlassian-engineering/sync-architecture) – Offline support patterns
+- [Scaling the Linear Sync Engine](https://linear.app/now/scaling-the-linear-sync-engine) – How Linear scaled their local-first sync engine
+- [Logseq & Obsidian](https://logseq.com) – Markdown-based offline knowledge tools
+- [Superhuman: Architecting for Offline](https://blog.superhuman.com/architecting-a-web-app-to-just-work-offline-part-1/) – Deep-dive into offline-first storage and sync
+- [Superhuman: Building on Unreliable Networks](https://blog.superhuman.com/building-reliable-apps-on-unreliable-networks/) – Engineering patterns for network resilience
+- [Expo: Local-First Architecture Guide](https://docs.expo.dev/guides/local-first/) – Official Expo docs on building local-first mobile apps
+
+### Example Applications
+
+**Knowledge Management & Notes**
+- [Anytype](https://anytype.io) – Local-first, P2P, E2E encrypted knowledge OS
+- [AFFiNE](https://affine.pro) – Open-source workspace combining docs, whiteboards, and databases
+- [AppFlowy](https://appflowy.com) – Open-source Notion alternative with full offline mode
+- [Standard Notes](https://standardnotes.com) – Open-source, E2E encrypted notes
+- [Joplin](https://joplinapp.org) – Open-source offline-first note-taking with optional E2E sync
+- [Kuku](https://kuku.mom) – Open-source local-first Markdown workspace with AI-assisted edits, backlinks, graph navigation, and optional encrypted sync
+- [Markra](https://markra.app) – Open-source local-first WYSIWYG Markdown editor with native AI review. Keeps documents as plain `.md` files and lets users preview AI changes before applying them. [GitHub](https://github.com/murongg/markra)
+- [mu-txt](https://mutxt.com) &mdash; a polished local-first rich-text editor based on `json-joy` Peritext CRDT, available as a web app and desktop app (`npx mu-txt`), plus open-source React `mutxt-react` and Web Component `mutxt-element` libraries.
+- [Notesnook](https://notesnook.com) – Open-source zero-knowledge encrypted notes
+- [Capacities](https://capacities.io) – Object-based note-taking with offline-first architecture
+- [Reflect](https://reflect.app) – Local-first networked notes with E2E encryption
+- [Bangle.io](https://bangle.io) – Local-first notes
+- [Logseq](https://logseq.com) – Local-first knowledge base and outliner
+- [Obsidian](https://obsidian.md) – Markdown-based knowledge management with local vault storage
+- [SwarmVault](https://swarmvault.ai) – Local-first RAG knowledge vault. Compiles raw sources into a durable markdown wiki with a knowledge graph and hybrid SQLite FTS plus embeddings. All data lives on disk; AI access via a local MCP server.
+- [Memex](https://github.com/memex-lab/memex) – Open-source, local-first AI journal for iOS and Android. A multi-agent system turns text, photo, and voice fragments into structured timeline cards, and organizes knowledge using the P.A.R.A. methodology. All data is stored on-device (filesystem + SQLite) and users bring their own LLM provider. [Website](https://www.memexlab.ai/)
+- [Dicta](https://actnow.dev/dicta) – Local-first native macOS meeting transcription and notes app running on Apple Silicon with no meeting bot or cloud upload.
+- [Screenpipe](https://github.com/screenpipe/screenpipe) – Local-first screen and audio recorder that indexes OCR, accessibility data, and transcripts into a searchable timeline for people and AI agents. Data stays on disk by default; cross-platform (macOS/Windows/Linux); works with local models. Source-available under the Screenpipe Commercial License; earlier MIT-licensed versions remain under MIT. [Website](https://screenpipe.com)
+
+**Language Learning**
+- [EchoTalk](https://alisolphp.github.io/EchoTalk/) – Privacy-first offline shadowing practice PWA. AI pronunciation feedback, local recordings, no account needed.
+- [KaChiKa](https://kachika.app/) – Local-first AI photo-to-flashcard app for language learners. Snap a photo of a real-world object and KaChiKa extracts vocabulary with example sentences. All images are processed and stored on-device — no upload. Uses spaced repetition for review scheduling. Available on [iOS](https://apps.apple.com/app/id6740193802) and [Android](https://play.google.com/store/apps/details?id=com.hugo.photoen).
+
+**Writing & Editing**
+- [Harper](https://writewithharper.com/) – Privacy-first, local grammar checker for prose.
+
+**Productivity & Collaboration**
+- [Excalidraw](https://excalidraw.com) – Collaborative drawing
+- [tldraw](https://tldraw.com) – Open-source infinite canvas whiteboard SDK
+- [Huly](https://huly.io) – Open-source all-in-one project management platform with offline-first client
+- [Superhuman](https://superhuman.com) – Offline-first email client
+- [GitComet](https://github.com/Auto-Explore/GitComet) – Open-source (AGPL-3.0) local-first Git GUI in Rust for Linux, macOS, and Windows
+- [AI Workdeck](https://github.com/zeweihan/aiworkdeck) – Open-source AI-native workspace for legal and document-heavy workflows. Local-first with Ollama + local storage, OCR, due-diligence risk flagging, evidence-chain management, WPS WebOffice integration. Self-hosted (Java/Spring Boot + Vue + Electron + Docker, AGPLv3).
+
+**Personal & Finance**
+- [Actual](https://actualbudget.com) – Local-first budgeting
+- [Finbodhi (2025)](https://finbodhi.com) – Encrypted personal-finance app
+- [Timelinize (2025)](https://timelinize.com) – Local data aggregation into a personal timeline
+
+**Health & Fitness**
+- [nobro.app](https://nobro.app/) – Minimalist offline-first workout program tracker. State lives in localStorage, program is editable JSON, 11 locales
+
+**Food & Cooking**
+- [Recipe Jar](https://recipejar.app) – Local-first recipe keeper with no database: recipes live in your browser's IndexedDB. Paste a link to save a clean, ad-free card; unlimited recipes, fully offline as a PWA, one-file export for backups. The only server is a stateless fetch proxy that stores nothing. Open source (Svelte 5).
+
+### Learning Resources
+- [SQLite in Vue Guide](https://alexop.dev/posts/sqlite-vue3-offline-first-web-apps-guide/) – Building offline-first Vue apps
+- [An Interactive Intro to CRDTs](https://jakelazaroff.com/words/an-interactive-intro-to-crdts/) – Hands-on tutorial
+- [Operational Transformation Visualization](https://operational-transformation.github.io/) – Interactive OT demo
+- [CRDT Tutorials](https://github.com/siliconjungle/crdt-tutorials) – Practical examples
+- [TinyRooms](https://github.com/tinyplex/tinyrooms) – Multiplayer game using local-first
+- [RxDB Blog – Why Local-First Is the Future](https://rxdb.info/articles/why-local-first.html) – Deep dive
+- [CRDTs for Mortals – Example App](https://github.com/jlongster/crdt-example-app) – Full reference implementation from James Long's talk
+
+---
+
+## 🌍 Community
+
+### Stay Connected
+- [Local-First Web](https://localfirstweb.dev/) – Community hub
+- [localfirst.fm](https://www.localfirst.fm/) – Developer podcast
+- [Local-First Discord](https://discord.com/invite/ZRrwZxn4rW) – Active discussion server
+- [Local-First News](https://www.localfirstnews.com/) – Weekly newsletter with releases & meetups
+- [LoFi Meetups (2024-25)](https://localfirstweb.dev/meetups) – Monthly online community events
+- [Braid IETF WG](https://braid.org) – Working group for sync protocols
+- [CRDT.tech](https://crdt.tech) – Community website with curated papers, talks, and implementations
+- [CRDT.tech Resources](https://crdt.tech/resources) – Curated collection of CRDT talks and educational materials
+- [Awesome-CRDT (GitHub)](https://github.com/alangibson/awesome-crdt) – Curated list of CRDT libraries, papers, and tutorials
+- [Yjs Community Resources](https://docs.yjs.dev/other-resources/talks-and-podcasts) – Index of Yjs-related talks, podcasts, and blogs
+- [Maggie Appleton on localfirst.fm](https://www.localfirst.fm/13) – Podcast on barefoot developers, AI, and end-user programming
+
+---
+
+## 🎤 Conferences & Talks
+- [Local-First Conf 2026](https://localfirstconf.com) – Berlin edition (July 2026): Kleppmann, Steve Ruiz (tldraw), Jeffrey Heer (Mosaic), Iroh, Matrix, atproto, and more
+- [Local-First Conf 2024 Videos](https://www.youtube.com/@localfirstconf/videos) – Sessions by Kleppmann, Artman (Linear), etc.
+- [LoFi / 28 Meetup (2025)](https://localfirstnews.com/lofi28) – Dexie, Replication 3 Ways, Legend State performance talk
+- [SyncConf 2025 Preview](https://localfirstconf.com/syncconf2025) – Dedicated sync-tech event
+
+---
+
+## 🤝 Contributing
+
+**This repository is no longer accepting contributions, pull requests, or project submissions.**
+
+I have received too many submissions focused on promoting a product, along with very new projects—sometimes only a day old. I do not have the time to investigate every submission and assess its maturity, quality, and fit for this list.
+
+All open pull requests are being closed, and new submissions will not be reviewed. Please do not open pull requests or issues to request additions to the list.
+
+Thank you to everyone who has contributed useful resources over the years.
+
+---
+
+## 🪪 License
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0)
